@@ -13,35 +13,43 @@ model = AutoModelForSequenceClassification.from_pretrained('artifacts/distilbert
 tfidf = joblib.load("artifacts/tfidf_baseline.joblib")
 message = 'Can you track my order'
 
-tokenized_message = tokenizer(message, return_tensors='pt')
-print("Input:", [message])
-output_tfidf = tfidf.predict([message])
-print(output_tfidf)
-with torch.no_grad():
-    
-    model.eval()
-    output = model(**tokenized_message)
-    softmaxed = softmax(output.logits / loaded_temprature)
+def classify_ticket(message):
 
-confidence = np.max(softmaxed, axis=1)[0]
-index_location = np.argmax(softmaxed, axis=1)[0]
+    tokenized_message = tokenizer(message, return_tensors='pt')
+    #print("Input:", [message])
+    output_tfidf = tfidf.predict([message])
+    #print(output_tfidf)
+    with torch.no_grad():
+        
+        model.eval()
+        output = model(**tokenized_message)
+        softmaxed = softmax(output.logits / loaded_temprature)
 
-print(f'The highest value is {confidence} in index {index_location} that has intent {model.config.id2label[index_location]}')
+    confidence = np.max(softmaxed, axis=1)[0]
+    index_location = np.argmax(softmaxed, axis=1)[0]
 
-if np.max(softmaxed, axis=1) <= 0.9:
-    dictionary = {
-        "Ticket ID": "ticket-001",
-        "Message": message,
-        "Suggested Intent": model.config.id2label[index_location],
-        "Confidence": float(confidence),
-        "Review reason": "confidence at or below threshold"
+    #print(f'The highest value is {confidence} in index {index_location} that has intent {model.config.id2label[index_location]}')
+
+    if np.max(softmaxed, axis=1) <= 0.9:
+        dictionary = {
+            "Ticket ID": "ticket-001",
+            "Message": message,
+            "Suggested Intent": model.config.id2label[index_location],
+            "Confidence": float(confidence),
+            "Review reason": "confidence at or below threshold"
+        }
+        #print(dictionary) 
+        with open('review_queue.jsonl', 'a') as f:
+            f.write(json.dumps(dictionary) + "\n")
+
+    else:
+        print(model.config.id2label[index_location])    
+
+    return {
+        "intent": model.config.id2label[int(index_location)],
+        "confidence": float(confidence),
     }
-    print(dictionary)
-    with open('review_queue.jsonl', 'a') as f:
-        f.write(json.dumps(dictionary) + "\n")
 
-else:
-    print(model.config.id2label[index_location])
-
-
-
+if __name__ == "__main__":
+    result = classify_ticket("Can you track my order?")
+    print(result)
