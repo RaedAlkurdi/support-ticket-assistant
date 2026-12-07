@@ -1,4 +1,5 @@
 from collections import Counter
+from pathlib import Path
 import re
 import numpy as np
 from datasets import load_dataset, disable_progress_bars
@@ -69,7 +70,7 @@ assigned_data = assigned_data.add_column("split", split_assignments)
 
 assigned_data.to_csv("split_assignments.csv", index=False)
 assigned_data.select_columns(["row_id", "fold_id", "split"]).to_csv(
-    "split_ids.csv", index=False
+    Path(__file__).resolve().parent / "data" / "split_ids.csv", index=False
 )
 
 group_to_split = {}

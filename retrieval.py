@@ -1,12 +1,15 @@
 import json 
+from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from urllib.request import Request, urlopen
 
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
 # loading articles
-with open ('articles.json', 'r') as f:
+with open(DATA_DIR / 'articles.json', 'r') as f:
     articles = json.load(f)
 
 #making a list of all text
@@ -86,11 +89,11 @@ Evidence:
 
 if __name__ == "__main__":
     # loading  dev questions
-    with open ('dev_questions.json', 'r') as f:
+    with open(DATA_DIR / 'dev_questions.json', 'r') as f:
         dev_questions = json.load(f)
 
     # loading  dev questions
-    with open ('final_questions.json', 'r') as f:
+    with open(DATA_DIR / 'final_questions.json', 'r') as f:
         fin_questions = json.load(f)
 
     vecktorizer = TfidfVectorizer()

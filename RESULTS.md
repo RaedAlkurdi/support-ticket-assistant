@@ -214,8 +214,8 @@ For drafts, I used MiniLM’s top three articles and the Day 7 prompt with `qwen
 
 | Snapshot | Git blob hash |
 | --- | --- |
-| `articles.json` | `b4cc6cc08919b9aef0fb6f2e3db6eb0e48a8d604` |
-| `final_questions.json` | `a7c8ac15d53767dd7cd99ae9d324533030791b39` |
+| `data/articles.json` | `b4cc6cc08919b9aef0fb6f2e3db6eb0e48a8d604` |
+| `data/final_questions.json` | `a7c8ac15d53767dd7cd99ae9d324533030791b39` |
 | `retrieval.py` (retrievers and Day 7 prompt) | `f78b09bc33a598d3b4f38795e43a533c5808d22f` |
 
 On the seven answerable questions, hit@3 was 5/7 (71.4%) for TF-IDF and 7/7 (100%) for MiniLM. TF-IDF missed `shop-003` for the address-change question and `shop-004` for tracking. For both, it returned `shop-002`, `shop-001`, and `shop-006`.
