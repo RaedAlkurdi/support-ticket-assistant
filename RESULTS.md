@@ -231,3 +231,15 @@ Both incorrect answers were drafting errors, the relevant articles were in the t
 LM Studio reported 411.52 ms of model processing time for one insufficient-information reply. This is one request, and does not measure end-to-end latency or the average across all ten questions.
 
 The model ran locally on my computer.
+
+## Day 10: Workflow checks
+
+I checked the workflow using local tickets and a SQLite mock update store.
+
+- An edited and approved reply was saved to the store. A rejected reply was not saved.
+- A pending review resumed after restarting the script.
+- Repeating an update kept one row. Reusing the operation ID with different text raised an error.
+- After a simulated crash following an update, the graph resumed and the store still contained one row.
+- With LM Studio stopped, drafting returned a failed status and no update was saved.
+
+These were manual checks on local examples. In a separate Python 3.13 environment, the documented packages installed, `pip check` found no conflicts, and the saved classifier returned `track_order` for the tracking example. The full workflow from a clean checkout and automated workflow checks are still to be completed.
