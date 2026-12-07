@@ -2,7 +2,25 @@
 
 This project classifies support tickets, retrieves fictional shop policies, and drafts a reply for human review. Approved replies are saved to a local mock ticket store.
 
-The classifier supports six intents: `cancel_order`, `change_order`, `change_shipping_address`, `track_order`, `contact_human_agent`, and `get_refund`. The training data is synthetic, so the results do not establish performance on real customer messages. See [RESULTS.md](RESULTS.md) for experiments and workflow checks.
+The classifier supports six intents: `cancel_order`, `change_order`, `change_shipping_address`, `track_order`, `contact_human_agent`, and `get_refund`.
+
+## Workflow demo
+
+The demo shows a tracking reply being edited and approved, then a shipping cost question being routed to manual review.
+
+![Workflow demo showing intent confirmation, reply editing and approval, and manual review](workflow-demo.gif)
+
+## Results 
+
+| Check | Result |
+| --- | --- |
+| Intent classification on 596 held-out synthetic tickets | TF-IDF + logistic regression got 592/596 correct (99.33%). DistilBERT got 591/596 (99.16%). |
+| Confidence-based routing on those 596 tickets | At a 0.90 threshold, calibrated DistilBERT sent 10 to review and made 1 error among 586 automatically accepted tickets. |
+| Top-three retrieval on 7 answerable questions | MiniLM retrieved a relevant article for 7/7 questions. TF-IDF did so for 5/7. |
+| Drafting on 10 test questions | The model answered 5/7 answerable questions correctly and declined all 3 unanswerable questions. |
+| Recovery after a simulated crash | The approved reply was saved once, even after the update was retried. |
+
+On a separate 10-message challenge set, 3 of 7 automatically accepted predictions were wrong. The classifier was evaluated on synthetic data, and the retrieval and drafting sets were small. See [RESULTS.md](RESULTS.md) for the test setup and examples of errors.
 
 ## Setup
 
