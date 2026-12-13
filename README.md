@@ -8,7 +8,7 @@ The classifier supports six intents: `cancel_order`, `change_order`, `change_shi
 
 The demo shows a tracking reply being edited and approved, then a shipping cost question being routed to manual review.
 
-![Workflow demo showing intent confirmation, reply editing and approval, and manual review](assets/workflow-demo.gif)
+![Workflow demo showing intent confirmation, reply editing and approval, and manual review](https://raw.githubusercontent.com/RaedAlkurdi/support-ticket-assistant/4c9eab8d12d951d4008d8797c2ad2f1275518ce7/assets/workflow-demo.gif)
 
 ## Results 
 
