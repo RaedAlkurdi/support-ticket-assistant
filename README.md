@@ -6,9 +6,9 @@ The classifier supports six intents: `cancel_order`, `change_order`, `change_shi
 
 ## Workflow demo
 
-The demo shows a tracking reply being edited and approved, then a shipping cost question being routed to manual review.
+The demo follows two tickets. An order cancellation scores 95.2%, exceeds the 90% threshold, and skips intent confirmation. A reviewer approves the draft, which is saved to the local SQLite ticket store. A shipping-cost question scores 48.6% for a mismatched intent and is routed to manual review without saving a reply.
 
-![Workflow demo showing intent confirmation, reply editing and approval, and manual review](https://raw.githubusercontent.com/RaedAlkurdi/support-ticket-assistant/4c9eab8d12d951d4008d8797c2ad2f1275518ce7/assets/workflow-demo.gif)
+![Workflow demo showing an automatically drafted cancellation reply and a shipping-cost ticket routed to manual review](assets/workflow-demo.gif)
 
 ## Results 
 
